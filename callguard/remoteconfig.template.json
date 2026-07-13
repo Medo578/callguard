@@ -1,0 +1,46 @@
+{
+  "conditions": [],
+  "parameters": {
+    "min_app_version": {
+      "defaultValue": { "value": "1.0.0" },
+      "description": "Minimum required app version"
+    },
+    "force_update": {
+      "defaultValue": { "value": "false" },
+      "description": "Force update flag"
+    },
+    "max_searches_per_minute": {
+      "defaultValue": { "value": "30" },
+      "description": "Maximum searches per minute per user"
+    },
+    "max_reports_per_day": {
+      "defaultValue": { "value": "50" },
+      "description": "Maximum reports per day per user"
+    },
+    "enable_caller_id": {
+      "defaultValue": { "value": "true" },
+      "description": "Enable caller ID feature"
+    },
+    "enable_contact_sync": {
+      "defaultValue": { "value": "true" },
+      "description": "Enable contact syncing"
+    },
+    "spam_threshold": {
+      "defaultValue": { "value": "50" },
+      "description": "Spam score threshold for marking as spam"
+    },
+    "maintenance_mode": {
+      "defaultValue": { "value": "false" },
+      "description": "Maintenance mode flag"
+    },
+    "privacy_policy_url": {
+      "defaultValue": { "value": "https://callguard.app/privacy" },
+      "description": "Privacy policy URL"
+    },
+    "terms_url": {
+      "defaultValue": { "value": "https://callguard.app/terms" },
+      "description": "Terms of service URL"
+    }
+  },
+  "version": { "versionNumber": "1" }
+}

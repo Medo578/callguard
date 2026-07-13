@@ -1,0 +1,240 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ============================================================
+    // Helper functions
+    // ============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdminOrOwner(userId) {
+      return isAdmin() || isOwner(userId);
+    }
+
+    function isReportWithinQuota() {
+      let oneDayAgo = request.time - duration.value(24, 'h');
+      let recentReports = get(
+        /databases/$(database)/documents/reports
+      ).where('reporterId', '==', request.auth.uid)
+       .where('createdAt', '>', oneDayAgo)
+       .count();
+      return recentReports < 50;
+    }
+
+    function isValidPhoneNumber(number) {
+      return number is string
+        && number.size() >= 7
+        && number.size() <= 20
+        && number.matches('^\\+?[0-9\\s\\-()]{7,20}$');
+    }
+
+    function isValidEmail(email) {
+      return email is string
+        && email.size() <= 254
+        && email.contains('@')
+        && email.contains('.');
+    }
+
+    function isValidDisplayName(name) {
+      return name is string
+        && name.size() > 0
+        && name.size() <= 50;
+    }
+
+    function isValidCategory(category) {
+      return category in [
+        'spam',
+        'scam',
+        'telemarketer',
+        'robocall',
+        'harassment',
+        'legitimate',
+        'unknown'
+      ];
+    }
+
+    function isValidReport(data) {
+      return data.keys().hasAll(['phoneNumber', 'category', 'reporterId', 'createdAt'])
+        && data.keys().size() <= 6
+        && isValidPhoneNumber(data.phoneNumber)
+        && isValidCategory(data.category)
+        && data.reporterId is string
+        && data.createdAt is timestamp;
+    }
+
+    function isValidPhoneNumberDoc(data) {
+      return data.keys().hasAll(['phoneNumber', 'spamScore', 'reportsCount', 'categories', 'createdAt', 'updatedAt'])
+        && data.keys().size() <= 10
+        && isValidPhoneNumber(data.phoneNumber)
+        && data.spamScore is number
+        && data.spamScore >= 0
+        && data.spamScore <= 100
+        && data.reportsCount is number
+        && data.reportsCount >= 0
+        && data.categories is map
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidNotification(data) {
+      return data.keys().hasAll(['userId', 'title', 'body', 'type', 'createdAt', 'read'])
+        && data.keys().size() <= 7
+        && data.userId is string
+        && data.title is string
+        && data.title.size() <= 200
+        && data.body is string
+        && data.body.size() <= 500
+        && data.type is string
+        && data.createdAt is timestamp
+        && data.read is bool;
+    }
+
+    function isCleanReportData(data) {
+      return !(data.keys().hasAny([
+        'email', 'password', 'token', 'secret', 'ssn', 'creditCard',
+        'bankAccount', 'address', 'dateOfBirth'
+      ]));
+    }
+
+    function isCleanPhoneNumberData(data) {
+      return !(data.keys().hasAny([
+        'reporterEmails', 'reporterNames', 'reporterPhones'
+      ]));
+    }
+
+    function isValidProfileUpdate(data) {
+      let allowedFields = ['displayName', 'photoURL', 'email', 'phoneSettings', 'notificationSettings'];
+      return data.keys().toSet().difference(allowedFields.toSet()).size() == 0;
+    }
+
+    // ============================================================
+    // Users collection
+    // ============================================================
+
+    match /users/{userId} {
+      // Users can read their own profile; admins can read any
+      allow read: if isAdminOrOwner(userId);
+
+      // Users can update their own profile with limited fields
+      allow create: if isOwner(userId)
+        && request.resource.data.keys().hasAll(['email', 'displayName', 'createdAt'])
+        && isValidEmail(request.resource.data.email)
+        && isValidDisplayName(request.resource.data.displayName)
+        && request.resource.data.createdAt is timestamp;
+
+      allow update: if isOwner(userId)
+        && isValidProfileUpdate(request.resource.data)
+        && request.resource.data.email is string
+        && isValidDisplayName(request.resource.data.displayName);
+
+      allow delete: if isAdmin();
+    }
+
+    // ============================================================
+    // Phone Numbers collection
+    // ============================================================
+
+    match /phone_numbers/{phoneId} {
+      // Anyone can read phone number reputation data - this is public
+      allow read: if true;
+
+      // Only the system (via cloud functions) or admins can write
+      allow create: if false;
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    // ============================================================
+    // Reports collection
+    // ============================================================
+
+    match /reports/{reportId} {
+      allow read: if isAuthenticated();
+
+      // Authenticated users can submit reports with validation
+      allow create: if isAuthenticated()
+        && isValidReport(request.resource.data)
+        && isCleanReportData(request.resource.data)
+        && request.resource.data.reporterId == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && isReportWithinQuota();
+
+      // Users can delete their own reports; admins can delete any
+      allow update: if false;
+
+      allow delete: if isOwner(request.resource.data.reporterId)
+        || isAdmin();
+    }
+
+    // ============================================================
+    // Notifications collection
+    // ============================================================
+
+    match /notifications/{notificationId} {
+      allow read: if isAuthenticated()
+        && request.resource.data.userId == request.auth.uid;
+      allow create: if false;
+      allow update: if isAuthenticated()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.keys().hasOnly(['read']);
+      allow delete: if isAdmin();
+    }
+
+    // ============================================================
+    // Admins collection
+    // ============================================================
+
+    match /admins/{adminId} {
+      allow read: if isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // ============================================================
+    // Stats collection (system generated)
+    // ============================================================
+
+    match /stats/{statId} {
+      allow read: if isAuthenticated();
+      allow write: if false;
+    }
+
+    // ============================================================
+    // App settings collection
+    // ============================================================
+
+    match /settings/{settingId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ============================================================
+    // Activity log collection (admin only)
+    // ============================================================
+
+    match /activity_log/{logId} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    // ============================================================
+    // Deny all other collections
+    // ============================================================
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

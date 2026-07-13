@@ -1,0 +1,77 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // ============================================================
+    // Helper functions
+    // ============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated()
+        && firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid));
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isValidImage() {
+      return request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('^image/');
+    }
+
+    // ============================================================
+    // Profile images
+    // ============================================================
+
+    match /profile_images/{userId}/{fileName} {
+      // Public read access for profile images
+      allow read: if true;
+
+      // Authenticated users can upload their own profile images
+      allow create: if isOwner(userId)
+        && isValidImage();
+
+      // Users can overwrite their own profile images
+      allow update: if isOwner(userId)
+        && isValidImage();
+
+      // Only admins can delete profile images
+      allow delete: if isAdmin();
+    }
+
+    // ============================================================
+    // Report attachments (if applicable)
+    // ============================================================
+
+    match /report_attachments/{reportId}/{fileName} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated()
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('^image/');
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    // ============================================================
+    // Admin uploads
+    // ============================================================
+
+    match /admin/{allPaths=**} {
+      allow read, write: if isAdmin();
+    }
+
+    // ============================================================
+    // Deny all other storage paths
+    // ============================================================
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
