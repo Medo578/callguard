@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:callguard/l10n/app_localizations.dart';
 import 'package:callguard/core/shared/constants/app_constants.dart';
 import 'package:callguard/core/shared/utils/extensions.dart';
 
@@ -17,6 +18,7 @@ class PermissionExplanationCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = context.theme;
     final colorScheme = context.colorScheme;
+    final t = AppLocalizations.of(context)!;
 
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -43,7 +45,7 @@ class PermissionExplanationCard extends StatelessWidget {
                 const SizedBox(width: 16),
                 Expanded(
                   child: Text(
-                    'Access Your Contacts',
+                    t.permission_contacts_title,
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -61,25 +63,25 @@ class PermissionExplanationCard extends StatelessWidget {
             _BulletPoint(
               icon: Icons.shield_outlined,
               color: colorScheme.primary,
-              text: 'Your contacts are encrypted and never shared with third parties',
+              text: t.permission_contacts_encrypted,
             ),
             const SizedBox(height: 12),
             _BulletPoint(
               icon: Icons.sync_rounded,
               color: colorScheme.tertiary,
-              text: 'Sync contacts to identify unknown callers from your network',
+              text: t.permission_contacts_sync,
             ),
             const SizedBox(height: 12),
             _BulletPoint(
               icon: Icons.visibility_off_outlined,
               color: colorScheme.error,
-              text: 'We only read names and phone numbers, never other data',
+              text: t.permission_contacts_privacy,
             ),
             const SizedBox(height: 12),
             _BulletPoint(
               icon: Icons.toggle_off_outlined,
               color: colorScheme.secondary,
-              text: 'You can disable sync anytime in Settings',
+              text: t.permission_contacts_disable,
             ),
             const SizedBox(height: 24),
             Row(
@@ -93,7 +95,7 @@ class PermissionExplanationCard extends StatelessWidget {
                       }
                     },
                     icon: const Icon(Icons.description_outlined, size: 18),
-                    label: const Text('Learn More'),
+                    label: Text(t.permission_learn_more),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -102,7 +104,7 @@ class PermissionExplanationCard extends StatelessWidget {
                   child: FilledButton.icon(
                     onPressed: onGrantPermission,
                     icon: const Icon(Icons.check_circle_outline, size: 18),
-                    label: const Text('Grant Permission'),
+                    label: Text(t.permission_grant),
                   ),
                 ),
               ],

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:callguard/core/theme/app_theme.dart';
 import 'package:callguard/core/widgets/app_bottom_nav.dart';
@@ -14,7 +14,7 @@ class ContactsScreen extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final t = AppLocalizations.of(context);
+    final t = AppLocalizations.of(context)!;
     final contactsState = ref.watch(contactsProvider);
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
@@ -22,9 +22,9 @@ class ContactsScreen extends HookConsumerWidget {
       body: SafeArea(
         child: Column(
           children: [
-            _buildHeader(context, ref, contactsState, isDark),
+              _buildHeader(context, ref, contactsState, isDark, t),
             Expanded(
-              child: _buildBody(context, ref, contactsState, isDark),
+              child: _buildBody(context, ref, contactsState, isDark, t),
             ),
             const BannerAdWidget(),
           ],
@@ -39,6 +39,7 @@ class ContactsScreen extends HookConsumerWidget {
     WidgetRef ref,
     ContactsState state,
     bool isDark,
+    AppLocalizations t,
   ) {
     return Container(
       decoration: const BoxDecoration(
@@ -94,7 +95,7 @@ class ContactsScreen extends HookConsumerWidget {
               ],
             ),
             const SizedBox(height: 12),
-            _buildSearchBar(context, ref, state, isDark),
+            _buildSearchBar(context, ref, state, isDark, t),
           ],
         ),
       ),
@@ -106,6 +107,7 @@ class ContactsScreen extends HookConsumerWidget {
     WidgetRef ref,
     ContactsState state,
     bool isDark,
+    AppLocalizations t,
   ) {
     return GlassContainer(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
@@ -146,6 +148,7 @@ class ContactsScreen extends HookConsumerWidget {
     WidgetRef ref,
     ContactsState state,
     bool isDark,
+    AppLocalizations t,
   ) {
     switch (state.status) {
       case ContactsStateStatus.initial:
@@ -154,11 +157,11 @@ class ContactsScreen extends HookConsumerWidget {
       case ContactsStateStatus.loading:
         return LoadingWidget(message: t.contacts_syncing);
       case ContactsStateStatus.permissionRequired:
-        return _buildPermissionScreen(context, ref, isDark);
+        return _buildPermissionScreen(context, ref, isDark, t);
       case ContactsStateStatus.loaded:
-        return _buildContactsList(context, ref, state, isDark);
+        return _buildContactsList(context, ref, state, isDark, t);
       case ContactsStateStatus.error:
-        return _buildErrorState(context, ref, state, isDark);
+        return _buildErrorState(context, ref, state, isDark, t);
     }
   }
 
@@ -166,6 +169,7 @@ class ContactsScreen extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ref,
     bool isDark,
+    AppLocalizations t,
   ) {
     return Center(
       child: Padding(
@@ -219,6 +223,7 @@ class ContactsScreen extends HookConsumerWidget {
     WidgetRef ref,
     ContactsState state,
     bool isDark,
+    AppLocalizations t,
   ) {
     final contacts = state.filteredContacts;
 
@@ -339,6 +344,7 @@ class ContactsScreen extends HookConsumerWidget {
     WidgetRef ref,
     ContactsState state,
     bool isDark,
+    AppLocalizations t,
   ) {
     return Center(
       child: Padding(

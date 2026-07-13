@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:callguard/core/shared/utils/extensions.dart';
@@ -24,7 +24,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final t = AppLocalizations.of(context);
+    final t = AppLocalizations.of(context)!;
     final settingsState = ref.watch(settingsProvider);
     final settings = settingsState.settings;
     final isDark = context.isDarkMode;
@@ -247,7 +247,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   }
 
   void _showLanguagePicker() {
-    final t = AppLocalizations.of(context);
+    final t = AppLocalizations.of(context)!;
     final settings = ref.read(settingsProvider).settings;
     showDialog(
       context: context,

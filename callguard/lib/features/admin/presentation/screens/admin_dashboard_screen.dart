@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:callguard/l10n/app_localizations.dart';
 import 'package:callguard/core/shared/utils/extensions.dart';
 import 'package:callguard/features/admin/domain/entities/admin_stats_entity.dart';
 import 'package:callguard/features/admin/presentation/providers/admin_provider.dart';
@@ -60,7 +61,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
       appBar: isWide
           ? null
           : AppBar(
-              title: const Text('لوحة الإدارة'),
+              title: Text(AppLocalizations.of(context)!.admin_dashboard),
               leading: Builder(
                 builder: (ctx) => IconButton(
                   icon: const Icon(Icons.menu),
@@ -74,8 +75,8 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
           if (isWide)
             Container(
               padding: const EdgeInsets.fromLTRB(32, 24, 32, 8),
-              child: const Text(
-                'إحصائيات النظام',
+              child: Text(
+                AppLocalizations.of(context)!.admin_stats,
                 style: TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
@@ -86,7 +87,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
               child: Text(
-                'إحصائيات النظام',
+                AppLocalizations.of(context)!.admin_stats,
                 style: TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
@@ -124,7 +125,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
           const SizedBox(height: 16),
           FilledButton.tonal(
             onPressed: () => ref.read(adminProvider.notifier).loadStats(),
-            child: const Text('إعادة المحاولة'),
+            child: Text(AppLocalizations.of(context)!.admin_retry),
           ),
         ],
       ),
@@ -147,25 +148,25 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
         childAspectRatio: isWide ? 1.6 : 1.3,
         children: [
           StatsCard(
-            label: 'إجمالي المستخدمين',
+            label: AppLocalizations.of(context)!.admin_total_users,
             value: statsEntity.totalUsers,
             icon: Icons.people,
             color: const Color(0xFF1565C0),
           ),
           StatsCard(
-            label: 'أرقام الاحتيال',
+            label: AppLocalizations.of(context)!.admin_fraud_numbers,
             value: statsEntity.totalSpamNumbers,
             icon: Icons.block,
             color: const Color(0xFFD32F2F),
           ),
           StatsCard(
-            label: 'إجمالي البلاغات',
+            label: AppLocalizations.of(context)!.admin_total_reports,
             value: statsEntity.totalReports,
             icon: Icons.report,
             color: Colors.orange,
           ),
           StatsCard(
-            label: 'نشط اليوم',
+            label: AppLocalizations.of(context)!.admin_active_today,
             value: statsEntity.activeUsersToday,
             icon: Icons.trending_up,
             color: const Color(0xFF00C853),
@@ -218,12 +219,12 @@ class _AdminSidebar extends StatelessWidget {
             const SizedBox(height: 8),
             _navItem(
               icon: Icons.dashboard,
-              label: 'لوحة التحكم',
+              label: AppLocalizations.of(context)!.admin_dashboard,
               isSelected: true,
             ),
-            _navItem(icon: Icons.people, label: 'المستخدمين'),
-            _navItem(icon: Icons.report, label: 'البلاغات'),
-            _navItem(icon: Icons.phone, label: 'الأرقام'),
+            _navItem(icon: Icons.people, label: AppLocalizations.of(context)!.admin_users),
+            _navItem(icon: Icons.report, label: AppLocalizations.of(context)!.admin_reports),
+            _navItem(icon: Icons.phone, label: AppLocalizations.of(context)!.admin_phone_numbers),
             const Spacer(),
             const Divider(color: Colors.white12, height: 1),
             Padding(
@@ -233,9 +234,9 @@ class _AdminSidebar extends StatelessWidget {
                 child: TextButton.icon(
                   onPressed: () => context.go('/'),
                   icon: const Icon(Icons.arrow_back, color: Colors.white54),
-                  label: const Text(
-                    'العودة للتطبيق',
-                    style: TextStyle(color: Colors.white54, fontSize: 14),
+                  label: Text(
+                    AppLocalizations.of(context)!.admin_back_to_app,
+                    style: const TextStyle(color: Colors.white54, fontSize: 14),
                   ),
                 ),
               ),

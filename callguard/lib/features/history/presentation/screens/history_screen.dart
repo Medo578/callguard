@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:callguard/core/theme/app_theme.dart';
 import 'package:callguard/core/widgets/app_bottom_nav.dart';
@@ -10,15 +10,15 @@ class HistoryScreen extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final t = AppLocalizations.of(context);
+    final t = AppLocalizations.of(context)!;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
       body: SafeArea(
         child: Column(
           children: [
-            _buildHeader(context, isDark),
-            Expanded(child: _buildBody(context, isDark)),
+            _buildHeader(context, isDark, t),
+            Expanded(child: _buildBody(context, isDark, t)),
             const BannerAdWidget(),
           ],
         ),
@@ -27,7 +27,7 @@ class HistoryScreen extends HookConsumerWidget {
     );
   }
 
-  Widget _buildHeader(BuildContext context, bool isDark) {
+  Widget _buildHeader(BuildContext context, bool isDark, AppLocalizations t) {
     return Container(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
@@ -83,8 +83,8 @@ class HistoryScreen extends HookConsumerWidget {
     );
   }
 
-  Widget _buildBody(BuildContext context, bool isDark) {
-    final historyItems = _demoHistory();
+  Widget _buildBody(BuildContext context, bool isDark, AppLocalizations t) {
+    final historyItems = _demoHistory(t);
     if (historyItems.isEmpty) {
       return Center(
         child: Column(
@@ -225,13 +225,13 @@ class HistoryScreen extends HookConsumerWidget {
     );
   }
 
-  List<_HistoryEntry> _demoHistory() {
+  List<_HistoryEntry> _demoHistory(AppLocalizations t) {
     return [
-      _HistoryEntry('+966 55 123 4567', 'Fraud Number', '5 min ago', isSpam: true, reports: 42),
-      _HistoryEntry('+966 50 111 2233', 'Safe Number', '1 hour ago', isSpam: false),
-      _HistoryEntry('+966 59 998 8776', 'Suspicious', '3 hours ago', isSpam: true, reports: 12),
-      _HistoryEntry('+966 55 555 4443', 'Shipping Company', '1 day ago', isSpam: false),
-      _HistoryEntry('+966 50 777 6655', 'Fraud', '2 days ago', isSpam: true, reports: 87),
+      _HistoryEntry('+966 55 123 4567', t.history_fraud, '5 min ago', isSpam: true, reports: 42),
+      _HistoryEntry('+966 50 111 2233', t.history_safe, '1 hour ago', isSpam: false),
+      _HistoryEntry('+966 59 998 8776', t.history_suspicious, '3 hours ago', isSpam: true, reports: 12),
+      _HistoryEntry('+966 55 555 4443', t.history_shipping, '1 day ago', isSpam: false),
+      _HistoryEntry('+966 50 777 6655', t.history_fraud, '2 days ago', isSpam: true, reports: 87),
     ];
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:callguard/l10n/app_localizations.dart';
 import 'package:callguard/core/shared/utils/extensions.dart';
 import 'package:callguard/core/shared/constants/app_constants.dart';
 import 'package:callguard/features/admin/presentation/providers/admin_provider.dart';
@@ -14,15 +15,32 @@ class AdminReportsScreen extends ConsumerStatefulWidget {
 
 class _AdminReportsScreenState extends ConsumerState<AdminReportsScreen> {
   final _scrollController = ScrollController();
-  String _selectedCategory = 'All';
-  String _selectedStatus = 'All';
-
-  final _categories = ['All', 'Spam', 'Scam', 'Telemarketer', 'Harassment', 'Robocall', 'Other'];
-  final _statuses = ['All', 'Pending', 'Reviewed', 'Resolved'];
+  String _selectedCategory = '';
+  String _selectedStatus = '';
+  late final List<_FilterOption> _categories;
+  late final List<_FilterOption> _statuses;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final t = AppLocalizations.of(context)!;
+      _categories = [
+        _FilterOption('', t.admin_filter_all),
+        _FilterOption('Spam', t.admin_filter_spam),
+        _FilterOption('Scam', t.admin_filter_scam),
+        _FilterOption('Telemarketer', t.admin_filter_telemarketer),
+        _FilterOption('Harassment', t.admin_filter_harassment),
+        _FilterOption('Robocall', t.admin_filter_robocall),
+        _FilterOption('Other', t.admin_filter_other),
+      ];
+      _statuses = [
+        _FilterOption('', t.admin_filter_all),
+        _FilterOption('Pending', t.admin_filter_pending),
+        _FilterOption('Reviewed', t.admin_filter_reviewed),
+        _FilterOption('Resolved', t.admin_filter_resolved),
+      ];
+    });
     WidgetsBinding.instance.addPostFrameCallback((_) {
       ref.read(adminProvider.notifier).loadReportedNumbers();
     });
@@ -43,12 +61,13 @@ class _AdminReportsScreenState extends ConsumerState<AdminReportsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
     final state = ref.watch(adminProvider);
     final numbersState = state.numbersState;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Reports'),
+        title: Text(t.admin_reports),
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh),
@@ -65,27 +84,27 @@ class _AdminReportsScreenState extends ConsumerState<AdminReportsScreen> {
               children: [
                 Expanded(
                   child: DropdownButtonFormField<String>(
-                    value: _selectedCategory,
-                    decoration: const InputDecoration(
-                      labelText: 'Category',
+                    value: _selectedCategory.isEmpty ? null : _selectedCategory,
+                    decoration: InputDecoration(
+                      labelText: t.report_category,
                       isDense: true,
-                      contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                     ),
-                    items: _categories.map((c) => DropdownMenuItem(value: c, child: Text(c))).toList(),
-                    onChanged: (v) => setState(() => _selectedCategory = v!),
+                    items: _categories.map((c) => DropdownMenuItem(value: c.value, child: Text(c.label))).toList(),
+                    onChanged: (v) => setState(() => _selectedCategory = v ?? ''),
                   ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: DropdownButtonFormField<String>(
-                    value: _selectedStatus,
-                    decoration: const InputDecoration(
-                      labelText: 'Status',
+                    value: _selectedStatus.isEmpty ? null : _selectedStatus,
+                    decoration: InputDecoration(
+                      labelText: t.admin_status,
                       isDense: true,
-                      contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                     ),
-                    items: _statuses.map((s) => DropdownMenuItem(value: s, child: Text(s))).toList(),
-                    onChanged: (v) => setState(() => _selectedStatus = v!),
+                    items: _statuses.map((s) => DropdownMenuItem(value: s.value, child: Text(s.label))).toList(),
+                    onChanged: (v) => setState(() => _selectedStatus = v ?? ''),
                   ),
                 ),
               ],
@@ -93,14 +112,14 @@ class _AdminReportsScreenState extends ConsumerState<AdminReportsScreen> {
           ),
           const SizedBox(height: 8),
           Expanded(
-            child: _buildReportsList(context, numbersState),
+            child: _buildReportsList(context, numbersState, t),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildReportsList(BuildContext context, numbersState) {
+  Widget _buildReportsList(BuildContext context, numbersState, AppLocalizations t) {
     switch (numbersState.status) {
       case AdminStatus.initial:
         return const Center(child: CircularProgressIndicator());
@@ -113,11 +132,11 @@ class _AdminReportsScreenState extends ConsumerState<AdminReportsScreen> {
             children: [
               Icon(Icons.error_outline, size: 48, color: context.colorScheme.error),
               const SizedBox(height: 16),
-              Text(numbersState.error ?? 'An error occurred'),
+              Text(numbersState.error ?? t.error_unknown),
               const SizedBox(height: 16),
               FilledButton.tonal(
                 onPressed: () => ref.read(adminProvider.notifier).loadReportedNumbers(refresh: true),
-                child: const Text('Retry'),
+                child: Text(t.admin_retry),
               ),
             ],
           ),
@@ -130,7 +149,7 @@ class _AdminReportsScreenState extends ConsumerState<AdminReportsScreen> {
               children: [
                 Icon(Icons.inbox_outlined, size: 64, color: context.colorScheme.onSurfaceVariant.withValues(alpha: 0.5)),
                 const SizedBox(height: 16),
-                Text('No reports found', style: context.textTheme.bodyLarge),
+                Text(t.admin_no_reports, style: context.textTheme.bodyLarge),
               ],
             ),
           );
@@ -151,14 +170,16 @@ class _AdminReportsScreenState extends ConsumerState<AdminReportsScreen> {
                 );
               }
               final number = numbersState.numbers[index];
-              return _buildReportCard(context, number);
+              return _buildReportCard(context, number, t);
             },
           ),
         );
+      default:
+        return const SizedBox.shrink();
     }
   }
 
-  Widget _buildReportCard(BuildContext context, number) {
+  Widget _buildReportCard(BuildContext context, number, AppLocalizations t) {
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
       child: ListTile(
@@ -175,7 +196,7 @@ class _AdminReportsScreenState extends ConsumerState<AdminReportsScreen> {
         ),
         title: Text(number.displayName, overflow: TextOverflow.ellipsis),
         subtitle: Text(
-          '${number.phoneNumber}\nSpam Score: ${number.spamScore} | Reports: ${number.reportsCount}',
+          '${number.phoneNumber}\n${t.reputation_spam_score}: ${number.spamScore} | ${t.result_reports}: ${number.reportsCount}',
           style: context.textTheme.bodySmall,
         ),
         isThreeLine: true,
@@ -184,53 +205,60 @@ class _AdminReportsScreenState extends ConsumerState<AdminReportsScreen> {
             switch (value) {
               case 'verify':
                 await ref.read(adminProvider.notifier).verifyNumber(number.phoneNumber);
-                if (mounted) context.showSnackBar('Number verified');
+                if (mounted) context.showSnackBar(t.admin_number_verified);
               case 'block':
                 await ref.read(adminProvider.notifier).blockNumber(number.phoneNumber);
-                if (mounted) context.showSnackBar('Number blocked');
+                if (mounted) context.showSnackBar(t.admin_number_blocked);
               case 'delete':
                 final confirmed = await showDialog<bool>(
                   context: context,
                   builder: (ctx) => AlertDialog(
-                    title: const Text('Delete Report'),
-                    content: const Text('Are you sure you want to delete this report?'),
+                    title: Text(t.admin_delete),
+                    content: Text('Are you sure you want to delete this report?'),
                     actions: [
-                      TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
+                      TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(t.settings_cancel)),
                       FilledButton(
                         style: FilledButton.styleFrom(
                           backgroundColor: context.colorScheme.error,
                           foregroundColor: context.colorScheme.onError,
                         ),
                         onPressed: () => Navigator.pop(ctx, true),
-                        child: const Text('Delete'),
+                        child: Text(t.admin_delete),
                       ),
                     ],
                   ),
                 );
                 if (confirmed == true) {
                   await ref.read(adminProvider.notifier).deleteReport(number.phoneNumber);
-                  if (mounted) context.showSnackBar('Report deleted');
+                  if (mounted) context.showSnackBar(t.admin_report_deleted);
                 }
             }
           },
           itemBuilder: (_) => [
             if (!number.isVerified)
-              const PopupMenuItem(value: 'verify', child: ListTile(
-                leading: Icon(Icons.verified),
-                title: Text('Verify'),
+              PopupMenuItem(value: 'verify', child: ListTile(
+                leading: const Icon(Icons.verified),
+                title: Text(t.admin_verify),
               )),
             if (!number.isBlocked)
-              const PopupMenuItem(value: 'block', child: ListTile(
-                leading: Icon(Icons.block),
-                title: Text('Block'),
+              PopupMenuItem(value: 'block', child: ListTile(
+                leading: const Icon(Icons.block),
+                title: Text(t.admin_block),
               )),
-            const PopupMenuItem(value: 'delete', child: ListTile(
-              leading: Icon(Icons.delete_outline),
-              title: Text('Delete'),
+            PopupMenuItem(value: 'delete', child: ListTile(
+              leading: const Icon(Icons.delete_outline),
+              title: Text(t.admin_delete),
             )),
           ],
         ),
       ),
     );
   }
+}
+
+class _FilterOption {
+  final String value;
+  final String label;
+
+  const _FilterOption(this.value, this.label);
 }

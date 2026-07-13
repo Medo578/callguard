@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:callguard/l10n/app_localizations.dart';
 
 enum BadgeSize { small, medium, large }
 
 class SpamBadge extends StatelessWidget {
   final int spamScore;
   final BadgeSize size;
+  final AppLocalizations t;
 
   const SpamBadge({
     super.key,
     required this.spamScore,
     this.size = BadgeSize.medium,
+    required this.t,
   });
 
   Color get _color {
@@ -25,9 +28,9 @@ class SpamBadge extends StatelessWidget {
   }
 
   String get _label {
-    if (spamScore >= 61) return 'Spam';
-    if (spamScore >= 31) return 'Suspicious';
-    return 'Safe';
+    if (spamScore >= 61) return t.result_spam;
+    if (spamScore >= 31) return t.result_suspicious;
+    return t.result_safe;
   }
 
   @override

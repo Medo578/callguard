@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:callguard/l10n/app_localizations.dart';
 import 'package:callguard/features/caller/domain/entities/caller_info_entity.dart';
 import 'package:callguard/features/caller/presentation/widgets/spam_badge.dart';
 
 class CallerInfoHeader extends StatelessWidget {
   final CallerInfoEntity info;
   final double avatarRadius;
+  final AppLocalizations t;
 
   const CallerInfoHeader({
     super.key,
     required this.info,
     this.avatarRadius = 48,
+    required this.t,
   });
 
   @override
@@ -104,7 +107,7 @@ class CallerInfoHeader extends StatelessWidget {
           ),
         ],
         const SizedBox(height: 12),
-        SpamBadge(spamScore: info.spamScore, size: BadgeSize.medium),
+        SpamBadge(spamScore: info.spamScore, size: BadgeSize.medium, t: t),
       ],
     );
   }

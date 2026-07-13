@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:callguard/l10n/app_localizations.dart';
 import 'package:callguard/core/shared/utils/phone_validator.dart';
 import 'package:callguard/features/spam/presentation/providers/spam_provider.dart';
 import 'package:callguard/features/spam/presentation/widgets/category_selector.dart';
@@ -42,10 +43,11 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
   Widget build(BuildContext context) {
     final spamState = ref.watch(spamProvider);
     final theme = Theme.of(context);
+    final t = AppLocalizations.of(context)!;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Report Number'),
+        title: Text(t.report_title),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
@@ -61,14 +63,14 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
               ),
               const SizedBox(height: 16),
               Text(
-                'Report a Number',
+                t.report_title,
                 style: theme.textTheme.headlineSmall?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
               ),
               const SizedBox(height: 8),
               Text(
-                'Help the community by reporting unwanted calls.',
+                t.report_community_help,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
@@ -81,31 +83,32 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
                   FilteringTextInputFormatter.digitsOnly,
                   LengthLimitingTextInputFormatter(15),
                 ],
-                decoration: const InputDecoration(
-                  labelText: 'Phone Number',
+                decoration: InputDecoration(
+                  labelText: t.report_number,
                   hintText: '+1 (555) 123-4567',
-                  prefixIcon: Icon(Icons.phone_rounded),
+                  prefixIcon: const Icon(Icons.phone_rounded),
                 ),
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return 'Please enter a phone number';
+                    return t.report_enter_number;
                   }
                   final normalized = PhoneValidator.normalize(value);
                   if (!PhoneValidator.isValid(normalized)) {
-                    return 'Please enter a valid phone number';
+                    return t.report_valid_number;
                   }
                   return null;
                 },
               ),
               const SizedBox(height: 28),
               Text(
-                'Category',
+                t.report_category,
                 style: theme.textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w600,
                 ),
               ),
               const SizedBox(height: 12),
               CategorySelector(
+                t: t,
                 categories: const [
                   'spam',
                   'scam',
@@ -123,7 +126,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
                   child: Text(
-                    'Please select a category',
+                    t.report_category_hint,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: theme.colorScheme.error,
                     ),
@@ -134,9 +137,9 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
                 controller: _descriptionController,
                 maxLines: 3,
                 maxLength: 500,
-                decoration: const InputDecoration(
-                  labelText: 'Description (optional)',
-                  hintText: 'Provide additional details...',
+                decoration: InputDecoration(
+                  labelText: t.report_description_label,
+                  hintText: t.report_description_hint,
                   alignLabelWithHint: true,
                 ),
               ),
@@ -155,8 +158,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          'You can submit up to 50 reports per day. '
-                          'Each number can only be reported once by you.',
+                          t.report_daily_limit,
                           style: theme.textTheme.bodySmall?.copyWith(
                             color: theme.colorScheme.onTertiaryContainer,
                           ),
@@ -181,8 +183,8 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
                   ),
                   label: Text(
                     spamState.reportSubmitted
-                        ? 'Report Submitted'
-                        : 'Submit Report',
+                        ? t.report_submitted
+                        : t.report_submit,
                   ),
                   style: FilledButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 16),

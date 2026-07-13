@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:callguard/l10n/app_localizations.dart';
 import 'package:callguard/core/shared/utils/extensions.dart';
 import 'package:callguard/features/admin/presentation/providers/admin_provider.dart';
 import 'package:callguard/features/admin/presentation/widgets/admin_drawer.dart';
@@ -30,12 +31,13 @@ class _AdminUsersScreenState extends ConsumerState<AdminUsersScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
     final state = ref.watch(adminProvider);
     final usersState = state.usersState;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Manage Users'),
+        title: Text(t.admin_manage_users),
       ),
       drawer: const AdminDrawer(currentRoute: '/admin/users'),
       body: Column(
@@ -45,7 +47,7 @@ class _AdminUsersScreenState extends ConsumerState<AdminUsersScreen> {
             child: TextField(
               controller: _searchController,
               decoration: InputDecoration(
-                hintText: 'Search by User UID',
+                hintText: t.admin_search_uid,
                 prefixIcon: const Icon(Icons.search),
                 suffixIcon: _searchController.text.isNotEmpty
                     ? IconButton(
@@ -68,21 +70,21 @@ class _AdminUsersScreenState extends ConsumerState<AdminUsersScreen> {
                 width: double.infinity,
                 child: FilledButton.icon(
                   icon: const Icon(Icons.search),
-                  label: const Text('Search'),
+                  label: Text(t.admin_search),
                   onPressed: _searchUser,
                 ),
               ),
             ),
           const SizedBox(height: 8),
           Expanded(
-            child: _buildUserContent(context, usersState),
+            child: _buildUserContent(context, usersState, t),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildUserContent(BuildContext context, state) {
+  Widget _buildUserContent(BuildContext context, state, AppLocalizations t) {
     switch (state.status) {
       case AdminStatus.initial:
         return Center(
@@ -92,7 +94,7 @@ class _AdminUsersScreenState extends ConsumerState<AdminUsersScreen> {
               Icon(Icons.person_search, size: 64, color: context.colorScheme.onSurfaceVariant.withValues(alpha: 0.5)),
               const SizedBox(height: 16),
               Text(
-                'Search for a user by UID',
+                t.admin_search_uid,
                 style: context.textTheme.bodyLarge?.copyWith(
                   color: context.colorScheme.onSurfaceVariant,
                 ),
@@ -109,9 +111,9 @@ class _AdminUsersScreenState extends ConsumerState<AdminUsersScreen> {
             children: [
               Icon(Icons.error_outline, size: 48, color: context.colorScheme.error),
               const SizedBox(height: 16),
-              Text(state.error ?? 'An error occurred'),
+              Text(state.error ?? t.error_unknown),
               const SizedBox(height: 16),
-              FilledButton.tonal(onPressed: _searchUser, child: const Text('Retry')),
+              FilledButton.tonal(onPressed: _searchUser, child: Text(t.admin_retry)),
             ],
           ),
         );
@@ -124,16 +126,18 @@ class _AdminUsersScreenState extends ConsumerState<AdminUsersScreen> {
               children: [
                 Icon(Icons.person_off_outlined, size: 64, color: context.colorScheme.onSurfaceVariant.withValues(alpha: 0.5)),
                 const SizedBox(height: 16),
-                Text('User not found', style: context.textTheme.bodyLarge),
+                Text(t.admin_user_not_found, style: context.textTheme.bodyLarge),
               ],
             ),
           );
         }
-        return _buildUserCard(context, user);
+        return _buildUserCard(context, user, t);
+      default:
+        return const SizedBox.shrink();
     }
   }
 
-  Widget _buildUserCard(BuildContext context, user) {
+  Widget _buildUserCard(BuildContext context, user, AppLocalizations t) {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
@@ -177,19 +181,19 @@ class _AdminUsersScreenState extends ConsumerState<AdminUsersScreen> {
                     user.isVerified ? Icons.verified : Icons.verified_outlined,
                     size: 18,
                   ),
-                  label: Text(user.isVerified ? 'Verified' : 'Not Verified'),
+                  label: Text(user.isVerified ? t.admin_verified : t.admin_not_verified),
                 ),
                 const Divider(height: 32),
                 _infoRow(context, 'UID', user.uid),
-                _infoRow(context, 'Reports', '${user.totalReports}'),
-                _infoRow(context, 'Searches', '${user.totalSearches}'),
-                _infoRow(context, 'Member Since', user.memberSince.formatted),
+                _infoRow(context, t.admin_reports, '${user.totalReports}'),
+                _infoRow(context, t.admin_searches, '${user.totalSearches}'),
+                _infoRow(context, t.admin_member_since, user.memberSince.formatted),
                 const SizedBox(height: 24),
                 SizedBox(
                   width: double.infinity,
                   child: FilledButton.tonalIcon(
                     icon: const Icon(Icons.block),
-                    label: const Text('Ban User'),
+                    label: Text(t.admin_ban_user),
                     style: FilledButton.styleFrom(
                       backgroundColor: context.colorScheme.errorContainer,
                       foregroundColor: context.colorScheme.onErrorContainer,
@@ -198,17 +202,17 @@ class _AdminUsersScreenState extends ConsumerState<AdminUsersScreen> {
                       final confirmed = await showDialog<bool>(
                         context: context,
                         builder: (ctx) => AlertDialog(
-                          title: const Text('Ban User'),
-                          content: Text('Are you sure you want to ban ${user.displayName}?'),
+                          title: Text(t.admin_ban_user),
+                          content: Text(t.admin_ban_confirm(user.displayName)),
                           actions: [
-                            TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
+                            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(t.settings_cancel)),
                             FilledButton(
                               style: FilledButton.styleFrom(
                                 backgroundColor: context.colorScheme.error,
                                 foregroundColor: context.colorScheme.onError,
                               ),
                               onPressed: () => Navigator.pop(ctx, true),
-                              child: const Text('Ban'),
+                              child: Text(t.admin_ban_user),
                             ),
                           ],
                         ),
@@ -216,7 +220,7 @@ class _AdminUsersScreenState extends ConsumerState<AdminUsersScreen> {
                       if (confirmed == true) {
                         await ref.read(adminProvider.notifier).banUser(user.uid);
                         if (mounted) {
-                          context.showSnackBar('User banned successfully');
+                          context.showSnackBar(t.admin_ban_success);
                         }
                       }
                     },

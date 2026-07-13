@@ -1,6 +1,7 @@
 import 'dart:ui' show TextDirection;
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:callguard/l10n/app_localizations.dart';
 
 extension StringExtension on String {
   String capitalize() {
@@ -50,6 +51,28 @@ extension DateTimeExtension on DateTime {
 
   String get formatted => DateFormat('MMM d, yyyy').format(this);
   String get formattedWithTime => DateFormat('MMM d, yyyy HH:mm').format(this);
+
+  String timeAgoLocalized(AppLocalizations t) {
+    final now = DateTime.now();
+    final diff = now.difference(this);
+
+    if (diff.inDays > 365) {
+      return '${(diff.inDays / 365).floor()} ${t.time_years_ago}';
+    }
+    if (diff.inDays > 30) {
+      return '${(diff.inDays / 30).floor()} ${t.time_months_ago}';
+    }
+    if (diff.inDays > 0) {
+      return '${diff.inDays} ${t.time_days_ago}';
+    }
+    if (diff.inHours > 0) {
+      return '${diff.inHours} ${t.time_hours_ago}';
+    }
+    if (diff.inMinutes > 0) {
+      return '${diff.inMinutes} ${t.time_minutes_ago}';
+    }
+    return t.time_just_now;
+  }
 }
 
 extension BuildContextExtension on BuildContext {

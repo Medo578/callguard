@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:callguard/l10n/app_localizations.dart';
 import 'package:callguard/core/shared/utils/validators.dart';
 
 class PhoneInputField extends StatefulWidget {
@@ -121,7 +122,7 @@ class _PhoneInputFieldState extends State<PhoneInputField> {
               textDirection: TextDirection.ltr,
               focusNode: _focusNode,
               decoration: InputDecoration(
-                hintText: 'Phone number',
+                hintText: AppLocalizations.of(context)!.auth_phone_number_hint,
                 prefixText: '${widget.countryCode} ',
                 prefixStyle: TextStyle(
                   color: colorScheme.onSurface,

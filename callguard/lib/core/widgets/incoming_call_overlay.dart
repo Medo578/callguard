@@ -1,6 +1,7 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:callguard/l10n/app_localizations.dart';
 import 'package:callguard/core/shared/utils/extensions.dart';
 import 'package:callguard/core/widgets/overlay_provider.dart';
 
@@ -72,6 +73,8 @@ class _IncomingCallContentState extends State<_IncomingCallContent>
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Container(
@@ -90,7 +93,7 @@ class _IncomingCallContentState extends State<_IncomingCallContent>
                     child: child,
                   ),
                   child: Text(
-                    'مكالمة واردة...',
+                    t.incoming_call_title,
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.8),
                       fontSize: 20,
@@ -130,9 +133,9 @@ class _IncomingCallContentState extends State<_IncomingCallContent>
                   },
                 ),
                 const SizedBox(height: 24),
-                const Text(
-                  'تحذير احتيال!',
-                  style: TextStyle(
+                Text(
+                  t.incoming_call_warning,
+                  style: const TextStyle(
                     color: Color(0xFFD32F2F),
                     fontSize: 28,
                     fontWeight: FontWeight.bold,
@@ -153,7 +156,7 @@ class _IncomingCallContentState extends State<_IncomingCallContent>
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'مشتبه به ١٤٢ مستخدماً',
+                  t.incoming_call_reported('142'),
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.5),
                     fontSize: 14,

@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:callguard/l10n/app_localizations.dart';
 
 class CategorySelector extends StatelessWidget {
   final List<String> categories;
   final String? selectedCategory;
   final ValueChanged<String> onCategorySelected;
+  final AppLocalizations t;
 
   const CategorySelector({
     super.key,
     required this.categories,
     required this.selectedCategory,
     required this.onCategorySelected,
+    required this.t,
   });
 
   @override
@@ -86,37 +89,37 @@ class CategorySelector extends StatelessWidget {
         return _CategoryInfo(
           icon: Icons.report_rounded,
           color: Colors.red,
-          label: 'Spam',
+          label: t.report_category_spam,
         );
       case 'scam':
         return _CategoryInfo(
           icon: Icons.gpp_bad_rounded,
           color: Colors.deepOrange,
-          label: 'Scam',
+          label: t.report_category_scam,
         );
       case 'telemarketing':
         return _CategoryInfo(
           icon: Icons.phone_rounded,
           color: Colors.orange,
-          label: 'Telemarketing',
+          label: t.report_category_telemarketing,
         );
       case 'fraud':
         return _CategoryInfo(
           icon: Icons.warning_rounded,
           color: Colors.red.shade900,
-          label: 'Fraud',
+          label: t.report_category_fraud,
         );
       case 'business':
         return _CategoryInfo(
           icon: Icons.business_rounded,
           color: Colors.blue,
-          label: 'Business',
+          label: t.report_category_business,
         );
       case 'personal':
         return _CategoryInfo(
           icon: Icons.person_rounded,
           color: Colors.green,
-          label: 'Personal',
+          label: t.report_category_personal,
         );
       default:
         return _CategoryInfo(

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:callguard/core/shared/utils/extensions.dart';
@@ -28,7 +28,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final t = AppLocalizations.of(context);
+    final t = AppLocalizations.of(context)!;
     final state = ref.watch(profileProvider);
     final profile = state.profile;
     final isDark = context.isDarkMode;
@@ -56,24 +56,24 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             ),
           ),
         ProfileStateStatus.loaded =>
-          _buildContent(context, profile!, isDark),
+          _buildContent(context, t, profile!, isDark),
       },
     );
   }
 
-  Widget _buildContent(BuildContext context, ProfileEntity profile, bool isDark) {
+  Widget _buildContent(BuildContext context, AppLocalizations t, ProfileEntity profile, bool isDark) {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: SingleChildScrollView(
         child: Column(
           children: [
-            _buildHeader(context, profile, isDark),
+            _buildHeader(context, t, profile, isDark),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Column(
                 children: [
                   const SizedBox(height: 24),
-                  _buildSettingsCard(context, isDark),
+                  _buildSettingsCard(context, t, isDark),
                   const SizedBox(height: 24),
                 ],
               ),
@@ -85,7 +85,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     );
   }
 
-  Widget _buildHeader(BuildContext context, ProfileEntity profile, bool isDark) {
+  Widget _buildHeader(BuildContext context, AppLocalizations t, ProfileEntity profile, bool isDark) {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
@@ -211,7 +211,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     );
   }
 
-  Widget _buildSettingsCard(BuildContext context, bool isDark) {
+  Widget _buildSettingsCard(BuildContext context, AppLocalizations t, bool isDark) {
     final settings = ref.watch(settingsProvider);
     final isDarkMode = settings.settings.isDarkMode;
 

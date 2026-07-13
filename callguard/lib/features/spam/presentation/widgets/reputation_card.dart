@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:callguard/l10n/app_localizations.dart';
 import 'package:callguard/core/shared/utils/extensions.dart';
 import 'package:callguard/features/spam/domain/entities/reputation_entity.dart';
 
 class ReputationCard extends StatelessWidget {
   final ReputationEntity reputation;
+  final AppLocalizations t;
 
   const ReputationCard({
     super.key,
     required this.reputation,
+    required this.t,
   });
 
   @override
@@ -57,14 +60,14 @@ class ReputationCard extends StatelessWidget {
             const SizedBox(height: 16),
             _buildScoreBar(
               theme: theme,
-              label: 'Spam Score',
+              label: t.reputation_spam_score,
               score: reputation.spamScore,
               color: const Color(0xFFD32F2F),
             ),
             const SizedBox(height: 10),
             _buildScoreBar(
               theme: theme,
-              label: 'Confidence',
+              label: t.reputation_confidence,
               score: reputation.confidenceScore,
               color: const Color(0xFF1565C0),
             ),
@@ -78,7 +81,7 @@ class ReputationCard extends StatelessWidget {
                 ),
                 const SizedBox(width: 4),
                 Text(
-                  '${reputation.reportsCount} تقرير',
+                  '${reputation.reportsCount} ${t.result_reports}',
                   style: theme.textTheme.labelSmall?.copyWith(
                     color: colorScheme.onSurfaceVariant,
                   ),
@@ -113,19 +116,19 @@ class ReputationCard extends StatelessWidget {
       case 'trusted':
         badgeColor = const Color(0xFF00C853);
         badgeIcon = Icons.verified;
-        label = 'Trusted';
+        label = t.reputation_trusted;
       case 'verified':
         badgeColor = const Color(0xFF1565C0);
         badgeIcon = Icons.verified;
-        label = 'Verified';
+        label = t.caller_verified;
       case 'basic':
         badgeColor = const Color(0xFFFBC02D);
         badgeIcon = Icons.shield_outlined;
-        label = 'Basic';
+        label = t.reputation_basic;
       default:
         badgeColor = theme.colorScheme.onSurfaceVariant;
         badgeIcon = Icons.help_outline_rounded;
-        label = 'Unknown';
+        label = t.reputation_unknown;
     }
 
     return Container(

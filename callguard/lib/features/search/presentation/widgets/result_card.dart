@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:callguard/core/theme/app_theme.dart';
 import 'package:callguard/features/search/domain/entities/search_result_entity.dart';
 import 'package:callguard/l10n/app_localizations.dart';
@@ -15,7 +15,7 @@ class ResultCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AppLocalizations.of(context);
+    final t = AppLocalizations.of(context)!;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final spamScore = result.spamInfo?.spamScore ?? 0;
     final spamLabel = spamScore > 60

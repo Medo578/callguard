@@ -1,8 +1,7 @@
-import 'package:firebase/app_check.dart';
-import 'package:firebase/crashlytics.dart';
-import 'package:firebase/remote_config.dart' as remote_config;
+import 'package:firebase_app_check/firebase_app_check.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:firebase_remote_config/firebase_remote_config.dart' as remote_config;
 import 'package:firebase_analytics/firebase_analytics.dart';
-import 'package:firebase_analytics/observer.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
@@ -12,7 +11,6 @@ class FirebaseService {
   static late remote_config.FirebaseRemoteConfig _remoteConfig;
   static late FirebaseMessaging _messaging;
   static late FirebaseAnalytics _analytics;
-  static late FirebaseAnalyticsObserver _analyticsObserver;
   static late FirebaseCrashlytics _crashlytics;
   static late FirebaseAppCheck _appCheck;
   
@@ -40,7 +38,6 @@ class FirebaseService {
       
       // Initialize Analytics
       _analytics = FirebaseAnalytics.instance;
-      _analyticsObserver = FirebaseAnalyticsObserver(analytics: _analytics);
       
       // Initialize Crashlytics
       _crashlytics = FirebaseCrashlytics.instance;
@@ -49,7 +46,6 @@ class FirebaseService {
       // Initialize App Check
       _appCheck = FirebaseAppCheck.instance;
       await _appCheck.activate(
-        webRecaptchaSiteKey: 'YOUR_RECAPTCHA_SITE_KEY',
         androidProvider: AndroidProvider.debug,
         appleProvider: AppleProvider.debug,
       );
@@ -73,14 +69,13 @@ class FirebaseService {
   static remote_config.FirebaseRemoteConfig get remoteConfig => _remoteConfig;
   static FirebaseMessaging get messaging => _messaging;
   static FirebaseAnalytics get analytics => _analytics;
-  static FirebaseAnalyticsObserver get analyticsObserver => _analyticsObserver;
   static FirebaseCrashlytics get crashlytics => _crashlytics;
   static FirebaseAppCheck get appCheck => _appCheck;
   static FirebaseApp get firebaseApp => _firebaseApp;
   
   static Future<String?> getFCMToken() async {
     try {
-      return await _messaging.getToken();
+      return await _messaging.getToken() ?? '';
     } catch (e) {
       if (kDebugMode) {
         print('Error getting FCM token: $e');
@@ -91,12 +86,14 @@ class FirebaseService {
   
   static Future<void> setUserIdentifier(String? userId) async {
     await _analytics.setUserId(id: userId);
-    await _crashlytics.setUserIdentifier(userId);
+    if (userId != null) {
+      await _crashlytics.setUserIdentifier(userId);
+    }
   }
   
   static Future<void> logEvent({
     required String name,
-    Map<String, dynamic>? parameters,
+    Map<String, Object>? parameters,
   }) async {
     await _analytics.logEvent(
       name: name,
@@ -107,7 +104,6 @@ class FirebaseService {
   static Future<void> logScreenView(String screenName) async {
     await _analytics.logScreenView(
       screenName: screenName,
-      screenClassOverride: screenName,
     );
   }
   

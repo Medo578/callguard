@@ -397,19 +397,57 @@ class AppLocalizationsAr extends AppLocalizations {
   String get report_category => 'التصنيف';
 
   @override
-  String get report_description => 'الوصف';
-
-  @override
   String get report_submit => 'إرسال البلاغ';
 
   @override
+  String get report_submitted => 'تم تقديم البلاغ';
+
+  @override
+  String get report_community_help =>
+      'ساعد المجتمع بالإبلاغ عن المكالمات غير المرغوب فيها.';
+
+  @override
+  String get report_category_hint => 'يرجى اختيار تصنيف';
+
+  @override
+  String get report_description_label => 'الوصف (اختياري)';
+
+  @override
+  String get report_description_hint => 'أضف تفاصيل إضافية...';
+
+  @override
+  String get report_daily_limit =>
+      'يمكنك تقديم حتى 50 بلاغاً في اليوم. يمكن الإبلاغ عن كل رقم مرة واحدة فقط.';
+
+  @override
   String get report_enter_number => 'يرجى إدخال رقم الهاتف';
+
+  @override
+  String get report_valid_number => 'يرجى إدخال رقم هاتف صحيح';
 
   @override
   String get report_success => 'تم إرسال البلاغ بنجاح';
 
   @override
   String get report_error => 'فشل إرسال البلاغ';
+
+  @override
+  String get report_category_spam => 'إزعاج';
+
+  @override
+  String get report_category_scam => 'احتيال';
+
+  @override
+  String get report_category_telemarketing => 'تسويق هاتفي';
+
+  @override
+  String get report_category_fraud => 'نصب';
+
+  @override
+  String get report_category_business => 'أعمال';
+
+  @override
+  String get report_category_personal => 'شخصي';
 
   @override
   String get spam_list_title => 'أرقام الإزعاج';
@@ -445,6 +483,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get admin_blocked_numbers => 'الأرقام المحظورة';
 
   @override
+  String get admin_active_today => 'نشط اليوم';
+
+  @override
   String get admin_manage_users => 'إدارة المستخدمين';
 
   @override
@@ -466,7 +507,24 @@ class AppLocalizationsAr extends AppLocalizations {
   String get admin_verified => 'موثق';
 
   @override
+  String get admin_not_verified => 'غير موثق';
+
+  @override
   String get admin_reports => 'البلاغات';
+
+  @override
+  String get admin_searches => 'عمليات البحث';
+
+  @override
+  String get admin_member_since => 'عضو منذ';
+
+  @override
+  String admin_ban_confirm(Object user) {
+    return 'هل أنت متأكد من حظر $user؟';
+  }
+
+  @override
+  String get admin_ban_success => 'تم حظر المستخدم بنجاح';
 
   @override
   String get admin_status => 'الحالة';
@@ -502,7 +560,58 @@ class AppLocalizationsAr extends AppLocalizations {
   String get admin_dashboard => 'لوحة التحكم';
 
   @override
+  String get admin_users => 'المستخدمين';
+
+  @override
+  String get admin_numbers => 'الأرقام';
+
+  @override
+  String get admin_back_to_app => 'العودة للتطبيق';
+
+  @override
   String get admin_logs => 'سجل النشاطات';
+
+  @override
+  String get admin_number_verified => 'تم توثيق الرقم';
+
+  @override
+  String get admin_number_blocked => 'تم حظر الرقم';
+
+  @override
+  String get admin_number_unblocked => 'تم إلغاء حظر الرقم';
+
+  @override
+  String get admin_report_deleted => 'تم حذف البلاغ';
+
+  @override
+  String get admin_filter_all => 'الكل';
+
+  @override
+  String get admin_filter_spam => 'إزعاج';
+
+  @override
+  String get admin_filter_scam => 'احتيال';
+
+  @override
+  String get admin_filter_telemarketer => 'تسويق هاتفي';
+
+  @override
+  String get admin_filter_harassment => 'تحرش';
+
+  @override
+  String get admin_filter_robocall => 'اتصال آلي';
+
+  @override
+  String get admin_filter_other => 'أخرى';
+
+  @override
+  String get admin_filter_pending => 'معلق';
+
+  @override
+  String get admin_filter_reviewed => 'تمت المراجعة';
+
+  @override
+  String get admin_filter_resolved => 'تم الحل';
 
   @override
   String get error_try_again => 'حاول مرة أخرى';
@@ -533,4 +642,73 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get general_save => 'حفظ';
+
+  @override
+  String get reputation_spam_score => 'نسبة الإزعاج';
+
+  @override
+  String get reputation_confidence => 'نسبة الثقة';
+
+  @override
+  String get reputation_trusted => 'موثوق';
+
+  @override
+  String get reputation_basic => 'أساسي';
+
+  @override
+  String get reputation_unknown => 'غير معروف';
+
+  @override
+  String get incoming_call_title => 'مكالمة واردة...';
+
+  @override
+  String get incoming_call_warning => 'تحذير احتيال!';
+
+  @override
+  String incoming_call_reported(Object count) {
+    return 'أبلغ $count مستخدماً';
+  }
+
+  @override
+  String get permission_contacts_title => 'الوصول لجهات الاتصال';
+
+  @override
+  String get permission_contacts_encrypted =>
+      'جهات اتصالك مشفرة ولا تتم مشاركتها مع أطراف ثالثة';
+
+  @override
+  String get permission_contacts_sync =>
+      'زامن جهات الاتصال للتعرف على المتصلين غير المعروفين';
+
+  @override
+  String get permission_contacts_privacy =>
+      'نقرأ فقط الأسماء وأرقام الهواتف، ولا نقرأ أي بيانات أخرى';
+
+  @override
+  String get permission_contacts_disable =>
+      'يمكنك تعطيل المزامنة في أي وقت من الإعدادات';
+
+  @override
+  String get permission_learn_more => 'معرفة المزيد';
+
+  @override
+  String get permission_grant => 'منح الصلاحية';
+
+  @override
+  String get time_just_now => 'الآن';
+
+  @override
+  String get time_minutes_ago => 'د مضت';
+
+  @override
+  String get time_hours_ago => 'س مضت';
+
+  @override
+  String get time_days_ago => 'ي مضت';
+
+  @override
+  String get time_months_ago => 'ش مضت';
+
+  @override
+  String get time_years_ago => 'س مضت';
 }

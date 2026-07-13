@@ -397,19 +397,57 @@ class AppLocalizationsEn extends AppLocalizations {
   String get report_category => 'Category';
 
   @override
-  String get report_description => 'Description';
-
-  @override
   String get report_submit => 'Submit Report';
 
   @override
+  String get report_submitted => 'Report Submitted';
+
+  @override
+  String get report_community_help =>
+      'Help the community by reporting unwanted calls.';
+
+  @override
+  String get report_category_hint => 'Please select a category';
+
+  @override
+  String get report_description_label => 'Description (optional)';
+
+  @override
+  String get report_description_hint => 'Provide additional details...';
+
+  @override
+  String get report_daily_limit =>
+      'You can submit up to 50 reports per day. Each number can only be reported once by you.';
+
+  @override
   String get report_enter_number => 'Please enter a phone number';
+
+  @override
+  String get report_valid_number => 'Please enter a valid phone number';
 
   @override
   String get report_success => 'Report submitted successfully';
 
   @override
   String get report_error => 'Failed to submit report';
+
+  @override
+  String get report_category_spam => 'Spam';
+
+  @override
+  String get report_category_scam => 'Scam';
+
+  @override
+  String get report_category_telemarketing => 'Telemarketing';
+
+  @override
+  String get report_category_fraud => 'Fraud';
+
+  @override
+  String get report_category_business => 'Business';
+
+  @override
+  String get report_category_personal => 'Personal';
 
   @override
   String get spam_list_title => 'Spam Numbers';
@@ -445,6 +483,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get admin_blocked_numbers => 'Blocked Numbers';
 
   @override
+  String get admin_active_today => 'Active Today';
+
+  @override
   String get admin_manage_users => 'Manage Users';
 
   @override
@@ -466,7 +507,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get admin_verified => 'Verified';
 
   @override
+  String get admin_not_verified => 'Not Verified';
+
+  @override
   String get admin_reports => 'Reports';
+
+  @override
+  String get admin_searches => 'Searches';
+
+  @override
+  String get admin_member_since => 'Member Since';
+
+  @override
+  String admin_ban_confirm(Object user) {
+    return 'Are you sure you want to ban $user?';
+  }
+
+  @override
+  String get admin_ban_success => 'User banned successfully';
 
   @override
   String get admin_status => 'Status';
@@ -502,7 +560,58 @@ class AppLocalizationsEn extends AppLocalizations {
   String get admin_dashboard => 'Dashboard';
 
   @override
+  String get admin_users => 'Users';
+
+  @override
+  String get admin_numbers => 'Numbers';
+
+  @override
+  String get admin_back_to_app => 'Back to App';
+
+  @override
   String get admin_logs => 'Activity Logs';
+
+  @override
+  String get admin_number_verified => 'Number verified';
+
+  @override
+  String get admin_number_blocked => 'Number blocked';
+
+  @override
+  String get admin_number_unblocked => 'Number unblocked';
+
+  @override
+  String get admin_report_deleted => 'Report deleted';
+
+  @override
+  String get admin_filter_all => 'All';
+
+  @override
+  String get admin_filter_spam => 'Spam';
+
+  @override
+  String get admin_filter_scam => 'Scam';
+
+  @override
+  String get admin_filter_telemarketer => 'Telemarketer';
+
+  @override
+  String get admin_filter_harassment => 'Harassment';
+
+  @override
+  String get admin_filter_robocall => 'Robocall';
+
+  @override
+  String get admin_filter_other => 'Other';
+
+  @override
+  String get admin_filter_pending => 'Pending';
+
+  @override
+  String get admin_filter_reviewed => 'Reviewed';
+
+  @override
+  String get admin_filter_resolved => 'Resolved';
 
   @override
   String get error_try_again => 'Try Again';
@@ -533,4 +642,73 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get general_save => 'Save';
+
+  @override
+  String get reputation_spam_score => 'Spam Score';
+
+  @override
+  String get reputation_confidence => 'Confidence';
+
+  @override
+  String get reputation_trusted => 'Trusted';
+
+  @override
+  String get reputation_basic => 'Basic';
+
+  @override
+  String get reputation_unknown => 'Unknown';
+
+  @override
+  String get incoming_call_title => 'Incoming Call...';
+
+  @override
+  String get incoming_call_warning => 'Fraud Warning!';
+
+  @override
+  String incoming_call_reported(Object count) {
+    return 'Reported by $count users';
+  }
+
+  @override
+  String get permission_contacts_title => 'Access Your Contacts';
+
+  @override
+  String get permission_contacts_encrypted =>
+      'Your contacts are encrypted and never shared with third parties';
+
+  @override
+  String get permission_contacts_sync =>
+      'Sync contacts to identify unknown callers from your network';
+
+  @override
+  String get permission_contacts_privacy =>
+      'We only read names and phone numbers, never other data';
+
+  @override
+  String get permission_contacts_disable =>
+      'You can disable sync anytime in Settings';
+
+  @override
+  String get permission_learn_more => 'Learn More';
+
+  @override
+  String get permission_grant => 'Grant Permission';
+
+  @override
+  String get time_just_now => 'just now';
+
+  @override
+  String get time_minutes_ago => 'm ago';
+
+  @override
+  String get time_hours_ago => 'h ago';
+
+  @override
+  String get time_days_ago => 'd ago';
+
+  @override
+  String get time_months_ago => 'mo ago';
+
+  @override
+  String get time_years_ago => 'y ago';
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:callguard/l10n/app_localizations.dart';
 import 'package:callguard/core/shared/utils/extensions.dart';
 
 class AdminDrawer extends StatelessWidget {
@@ -47,34 +48,34 @@ class AdminDrawer extends StatelessWidget {
               _navItem(
                 context: context,
                 icon: Icons.dashboard,
-                label: 'لوحة التحكم',
+                label: AppLocalizations.of(context)!.admin_dashboard,
                 route: '/admin',
               ),
               _navItem(
                 context: context,
                 icon: Icons.people,
-                label: 'المستخدمين',
+                label: AppLocalizations.of(context)!.admin_users,
                 route: '/admin/users',
               ),
               _navItem(
                 context: context,
                 icon: Icons.report,
-                label: 'البلاغات',
+                label: AppLocalizations.of(context)!.admin_reports,
                 route: '/admin/reports',
               ),
               _navItem(
                 context: context,
                 icon: Icons.phone,
-                label: 'الأرقام',
+                label: AppLocalizations.of(context)!.admin_phone_numbers,
                 route: '/admin/numbers',
               ),
               const Spacer(),
               const Divider(color: Colors.white12, height: 1),
               ListTile(
                 leading: const Icon(Icons.arrow_back, color: Colors.white54),
-                title: const Text(
-                  'العودة للتطبيق',
-                  style: TextStyle(color: Colors.white54, fontSize: 14),
+                title: Text(
+                  AppLocalizations.of(context)!.admin_back_to_app,
+                  style: const TextStyle(color: Colors.white54, fontSize: 14),
                 ),
                 onTap: () {
                   Navigator.pop(context);

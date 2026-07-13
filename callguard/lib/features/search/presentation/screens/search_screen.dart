@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
@@ -17,7 +17,7 @@ class SearchScreen extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final t = AppLocalizations.of(context);
+    final t = AppLocalizations.of(context)!;
     final searchState = ref.watch(searchProvider);
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
@@ -25,9 +25,9 @@ class SearchScreen extends HookConsumerWidget {
       body: SafeArea(
         child: Column(
           children: [
-            _buildHeader(context, ref, searchState, isDark),
+            _buildHeader(context, ref, searchState, isDark, t),
             Expanded(
-              child: _buildBody(context, ref, searchState, isDark),
+              child: _buildBody(context, ref, searchState, isDark, t),
             ),
             const BannerAdWidget(),
           ],
@@ -42,6 +42,7 @@ class SearchScreen extends HookConsumerWidget {
     WidgetRef ref,
     SearchState state,
     bool isDark,
+    AppLocalizations t,
   ) {
     return Container(
       decoration: const BoxDecoration(
@@ -117,7 +118,7 @@ class SearchScreen extends HookConsumerWidget {
                                 ),
                           ),
                           Text(
-                            'أحمد محمود',
+                            'Ø£Ø­Ù…Ø¯ Ù…Ø­Ù…ÙˆØ¯',
                             style: Theme.of(context)
                                 .textTheme
                                 .titleMedium
@@ -182,20 +183,21 @@ class SearchScreen extends HookConsumerWidget {
     WidgetRef ref,
     SearchState state,
     bool isDark,
+    AppLocalizations t,
   ) {
     switch (state.status) {
       case SearchStateStatus.initial:
-        return _buildInitialState(context, ref, state, isDark);
+        return _buildInitialState(context, ref, state, isDark, t);
       case SearchStateStatus.loading:
         return _buildShimmerLoading(context, isDark);
       case SearchStateStatus.loaded:
         return _buildResult(context, ref, state, isDark);
       case SearchStateStatus.notFound:
-        return _buildNotFound(context, ref, state, isDark);
+        return _buildNotFound(context, ref, state, isDark, t);
       case SearchStateStatus.error:
-        return _buildError(context, ref, state, isDark);
+        return _buildError(context, ref, state, isDark, t);
       case SearchStateStatus.rateLimited:
-        return _buildRateLimited(context, ref, state, isDark);
+        return _buildRateLimited(context, ref, state, isDark, t);
     }
   }
 
@@ -204,6 +206,7 @@ class SearchScreen extends HookConsumerWidget {
     WidgetRef ref,
     SearchState state,
     bool isDark,
+    AppLocalizations t,
   ) {
     return SingleChildScrollView(
       padding: const EdgeInsets.only(bottom: 24),
@@ -212,10 +215,10 @@ class SearchScreen extends HookConsumerWidget {
         children: [
           const HomeContent(),
           const SizedBox(height: 20),
-          _buildCategories(context, isDark),
+          _buildCategories(context, isDark, t),
           if (state.recentSearches.isNotEmpty) ...[
             const SizedBox(height: 20),
-            _buildSearchHistory(context, ref, state, isDark),
+            _buildSearchHistory(context, ref, state, isDark, t),
           ],
         ],
       ),
@@ -250,7 +253,7 @@ class SearchScreen extends HookConsumerWidget {
     );
   }
 
-  Widget _buildCategories(BuildContext context, bool isDark) {
+  Widget _buildCategories(BuildContext context, bool isDark, AppLocalizations t) {
     final categories = [
       (t.search_banking, Icons.account_balance_rounded, AppTheme.primaryBlue),
       (t.search_shipping, Icons.local_shipping_rounded, AppTheme.warningYellow),
@@ -307,6 +310,7 @@ class SearchScreen extends HookConsumerWidget {
     WidgetRef ref,
     SearchState state,
     bool isDark,
+    AppLocalizations t,
   ) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -350,7 +354,7 @@ class SearchScreen extends HookConsumerWidget {
             itemBuilder: (context, index) {
               final phone = state.recentSearches[index];
               final isSpam = index % 3 == 0;
-              return _buildHistoryItem(context, ref, phone, isSpam, isDark);
+              return _buildHistoryItem(context, ref, phone, isSpam, isDark, t);
             },
           ),
         ],
@@ -364,6 +368,7 @@ class SearchScreen extends HookConsumerWidget {
     String phone,
     bool isSpam,
     bool isDark,
+    AppLocalizations t,
   ) {
     final color = isSpam ? AppTheme.dangerRed : AppTheme.accentGreen;
     return Padding(
@@ -446,6 +451,7 @@ class SearchScreen extends HookConsumerWidget {
     WidgetRef ref,
     SearchState state,
     bool isDark,
+    AppLocalizations t,
   ) {
     return Center(
       child: Padding(
@@ -513,6 +519,7 @@ class SearchScreen extends HookConsumerWidget {
     WidgetRef ref,
     SearchState state,
     bool isDark,
+    AppLocalizations t,
   ) {
     return Center(
       child: Padding(
@@ -561,6 +568,7 @@ class SearchScreen extends HookConsumerWidget {
     WidgetRef ref,
     SearchState state,
     bool isDark,
+    AppLocalizations t,
   ) {
     return Center(
       child: Padding(

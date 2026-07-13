@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:callguard/l10n/app_localizations.dart';
 import 'package:callguard/core/shared/utils/extensions.dart';
 import 'package:callguard/features/admin/presentation/providers/admin_provider.dart';
 import 'package:callguard/features/admin/presentation/widgets/admin_drawer.dart';
@@ -39,12 +40,13 @@ class _AdminNumbersScreenState extends ConsumerState<AdminNumbersScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
     final state = ref.watch(adminProvider);
     final numbersState = state.numbersState;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Phone Numbers'),
+        title: Text(t.admin_phone_numbers),
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh),
@@ -60,7 +62,7 @@ class _AdminNumbersScreenState extends ConsumerState<AdminNumbersScreen> {
             child: TextField(
               controller: _searchController,
               decoration: InputDecoration(
-                hintText: 'Search by phone number',
+                hintText: t.admin_search_phone,
                 prefixIcon: const Icon(Icons.search),
                 suffixIcon: _searchController.text.isNotEmpty
                     ? IconButton(
@@ -84,14 +86,14 @@ class _AdminNumbersScreenState extends ConsumerState<AdminNumbersScreen> {
             ),
           ),
           Expanded(
-            child: _buildNumbersList(context, numbersState),
+            child: _buildNumbersList(context, numbersState, t),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildNumbersList(BuildContext context, numbersState) {
+  Widget _buildNumbersList(BuildContext context, numbersState, AppLocalizations t) {
     switch (numbersState.status) {
       case AdminStatus.initial:
       case AdminStatus.loading:
@@ -103,11 +105,11 @@ class _AdminNumbersScreenState extends ConsumerState<AdminNumbersScreen> {
             children: [
               Icon(Icons.error_outline, size: 48, color: context.colorScheme.error),
               const SizedBox(height: 16),
-              Text(numbersState.error ?? 'An error occurred'),
+              Text(numbersState.error ?? t.error_unknown),
               const SizedBox(height: 16),
               FilledButton.tonal(
                 onPressed: () => ref.read(adminProvider.notifier).loadReportedNumbers(refresh: true),
-                child: const Text('Retry'),
+                child: Text(t.admin_retry),
               ),
             ],
           ),
@@ -118,9 +120,9 @@ class _AdminNumbersScreenState extends ConsumerState<AdminNumbersScreen> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.phone_off_outlined, size: 64, color: context.colorScheme.onSurfaceVariant.withValues(alpha: 0.5)),
+                Icon(Icons.phone_disabled_outlined, size: 64, color: context.colorScheme.onSurfaceVariant.withValues(alpha: 0.5)),
                 const SizedBox(height: 16),
-                Text('No numbers found', style: context.textTheme.bodyLarge),
+                Text(t.admin_no_numbers, style: context.textTheme.bodyLarge),
               ],
             ),
           );
@@ -145,10 +147,13 @@ class _AdminNumbersScreenState extends ConsumerState<AdminNumbersScreen> {
             },
           ),
         );
+      default:
+        return const SizedBox.shrink();
     }
   }
 
   Widget _buildNumberCard(BuildContext context, number) {
+    final t = AppLocalizations.of(context)!;
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
       child: Padding(
@@ -176,7 +181,7 @@ class _AdminNumbersScreenState extends ConsumerState<AdminNumbersScreen> {
                             color: Colors.green.withValues(alpha: 0.15),
                             borderRadius: BorderRadius.circular(12),
                           ),
-                          child: Text('Verified', style: TextStyle(fontSize: 11, color: Colors.green.shade700)),
+                          child: Text(t.admin_verified, style: TextStyle(fontSize: 11, color: Colors.green.shade700)),
                         ),
                       if (number.isBlocked)
                         Container(
@@ -185,7 +190,7 @@ class _AdminNumbersScreenState extends ConsumerState<AdminNumbersScreen> {
                             color: Colors.red.withValues(alpha: 0.15),
                             borderRadius: BorderRadius.circular(12),
                           ),
-                          child: Text('Blocked', style: TextStyle(fontSize: 11, color: Colors.red.shade700)),
+                          child: Text(t.admin_block, style: TextStyle(fontSize: 11, color: Colors.red.shade700)),
                         ),
                     ],
                   ),
@@ -194,12 +199,12 @@ class _AdminNumbersScreenState extends ConsumerState<AdminNumbersScreen> {
                   const SizedBox(height: 4),
                   Row(
                     children: [
-                      _reputationBadge(context, 'Spam', number.spamScore, Colors.red),
+                      _reputationBadge(context, t.reputation_spam_score, number.spamScore, Colors.red),
                       const SizedBox(width: 8),
-                      _reputationBadge(context, 'Confidence', number.confidenceScore, Colors.blue),
+                      _reputationBadge(context, t.reputation_confidence, number.confidenceScore, Colors.blue),
                       const SizedBox(width: 8),
                       Text(
-                        '${number.reportsCount} reports',
+                        '${number.reportsCount} ${t.result_reports}',
                         style: context.textTheme.labelSmall?.copyWith(
                           color: context.colorScheme.onSurfaceVariant,
                         ),
@@ -214,30 +219,30 @@ class _AdminNumbersScreenState extends ConsumerState<AdminNumbersScreen> {
                 switch (value) {
                   case 'verify':
                     await ref.read(adminProvider.notifier).verifyNumber(number.phoneNumber);
-                    if (mounted) context.showSnackBar('Number verified');
+                    if (mounted) context.showSnackBar(t.admin_number_verified);
                   case 'block':
                     await ref.read(adminProvider.notifier).blockNumber(number.phoneNumber);
-                    if (mounted) context.showSnackBar('Number blocked');
+                    if (mounted) context.showSnackBar(t.admin_number_blocked);
                   case 'unblock':
                     await ref.read(adminProvider.notifier).unblockNumber(number.phoneNumber);
-                    if (mounted) context.showSnackBar('Number unblocked');
+                    if (mounted) context.showSnackBar(t.admin_number_unblocked);
                 }
               },
               itemBuilder: (_) => [
                 if (!number.isVerified)
-                  const PopupMenuItem(value: 'verify', child: ListTile(
-                    leading: Icon(Icons.verified),
-                    title: Text('Verify'),
+                  PopupMenuItem(value: 'verify', child: ListTile(
+                    leading: const Icon(Icons.verified),
+                    title: Text(t.admin_verify),
                   )),
                 if (!number.isBlocked)
-                  const PopupMenuItem(value: 'block', child: ListTile(
-                    leading: Icon(Icons.block),
-                    title: Text('Block'),
+                  PopupMenuItem(value: 'block', child: ListTile(
+                    leading: const Icon(Icons.block),
+                    title: Text(t.admin_block),
                   )),
                 if (number.isBlocked)
-                  const PopupMenuItem(value: 'unblock', child: ListTile(
-                    leading: Icon(Icons.check_circle_outline),
-                    title: Text('Unblock'),
+                  PopupMenuItem(value: 'unblock', child: ListTile(
+                    leading: const Icon(Icons.check_circle_outline),
+                    title: Text(t.admin_unblock),
                   )),
               ],
             ),
@@ -256,7 +261,7 @@ class _AdminNumbersScreenState extends ConsumerState<AdminNumbersScreen> {
       ),
       child: Text(
         '$label: $score',
-        style: TextStyle(fontSize: 11, color: color.shade700, fontWeight: FontWeight.w500),
+        style: TextStyle(fontSize: 11, color: color, fontWeight: FontWeight.w500),
       ),
     );
   }

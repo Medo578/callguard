@@ -1,4 +1,4 @@
-import 'dart:ui';
+﻿import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -73,35 +73,35 @@ class _CallerDetailScreenState extends ConsumerState<CallerDetailScreen>
 
   @override
   Widget build(BuildContext context) {
-    final t = AppLocalizations.of(context);
+    final t = AppLocalizations.of(context)!;
     final state = ref.watch(callerProvider);
     final theme = context.theme;
 
     return Scaffold(
-      body: _buildBody(state, theme),
+      body: _buildBody(state, theme, t),
     );
   }
 
-  Widget _buildBody(CallerProviderState state, ThemeData theme) {
+  Widget _buildBody(CallerProviderState state, ThemeData theme, AppLocalizations t) {
     switch (state.state) {
       case CallerState.initial:
         return const SizedBox.shrink();
       case CallerState.loading:
-        return _buildLoading(theme);
+        return _buildLoading(theme, t);
       case CallerState.loaded:
         WidgetsBinding.instance.addPostFrameCallback((_) {
           _fadeController.forward();
           _progressController.forward();
         });
-        return _buildLoaded(state, theme);
+        return _buildLoaded(state, theme, t);
       case CallerState.error:
-        return _buildError(state, theme);
+        return _buildError(state, theme, t);
       case CallerState.blocked:
-        return _buildBlocked(theme);
+        return _buildBlocked(theme, t);
     }
   }
 
-  Widget _buildLoading(ThemeData theme) {
+  Widget _buildLoading(ThemeData theme, AppLocalizations t) {
     return SafeArea(
       child: Center(
         child: Column(
@@ -121,7 +121,7 @@ class _CallerDetailScreenState extends ConsumerState<CallerDetailScreen>
     );
   }
 
-  Widget _buildLoaded(CallerProviderState state, ThemeData theme) {
+  Widget _buildLoaded(CallerProviderState state, ThemeData theme, AppLocalizations t) {
     final info = state.callerInfo!;
     final isSpam = info.spamScore >= 61;
     final isSuspicious = info.spamScore >= 31 && info.spamScore < 61;
@@ -138,7 +138,7 @@ class _CallerDetailScreenState extends ConsumerState<CallerDetailScreen>
       child: SafeArea(
         child: Column(
           children: [
-            _buildTopBar(theme),
+            _buildTopBar(theme, t),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -176,11 +176,11 @@ class _CallerDetailScreenState extends ConsumerState<CallerDetailScreen>
                       ),
                     ],
                     const SizedBox(height: 24),
-                    _buildSpamScoreCard(theme, info, dangerColor, primaryColor),
+                    _buildSpamScoreCard(theme, info, dangerColor, primaryColor, t),
                     const SizedBox(height: 20),
-                    _buildActionButtons(context, theme, info.phoneNumber, primaryColor, dangerColor),
+                    _buildActionButtons(context, theme, info.phoneNumber, primaryColor, dangerColor, t),
                     const SizedBox(height: 12),
-                    _buildReportButton(context, theme, info.phoneNumber, dangerColor),
+                    _buildReportButton(context, theme, info.phoneNumber, dangerColor, t),
                     const SizedBox(height: 24),
                   ],
                 ),
@@ -192,7 +192,7 @@ class _CallerDetailScreenState extends ConsumerState<CallerDetailScreen>
     );
   }
 
-  Widget _buildTopBar(ThemeData theme) {
+  Widget _buildTopBar(ThemeData theme, AppLocalizations t) {
     return ClipRRect(
       borderRadius: const BorderRadius.only(
         bottomLeft: Radius.circular(20),
@@ -268,6 +268,7 @@ class _CallerDetailScreenState extends ConsumerState<CallerDetailScreen>
     CallerInfoEntity info,
     Color dangerColor,
     Color primaryColor,
+    AppLocalizations t,
   ) {
     final score = info.spamScore;
     final confidence = info.confidenceScore;
@@ -355,6 +356,7 @@ class _CallerDetailScreenState extends ConsumerState<CallerDetailScreen>
     String phoneNumber,
     Color primaryColor,
     Color dangerColor,
+    AppLocalizations t,
   ) {
     return Row(
       children: [
@@ -381,7 +383,7 @@ class _CallerDetailScreenState extends ConsumerState<CallerDetailScreen>
             label: t.caller_block,
             icon: Icons.block,
             color: dangerColor,
-            onTap: () => _blockNumber(context, phoneNumber),
+            onTap: () => _blockNumber(context, phoneNumber, t),
           ),
         ),
       ],
@@ -426,6 +428,7 @@ class _CallerDetailScreenState extends ConsumerState<CallerDetailScreen>
     ThemeData theme,
     String phoneNumber,
     Color dangerColor,
+    AppLocalizations t,
   ) {
     return SizedBox(
       width: double.infinity,
@@ -451,7 +454,7 @@ class _CallerDetailScreenState extends ConsumerState<CallerDetailScreen>
     );
   }
 
-  Widget _buildBlocked(ThemeData theme) {
+  Widget _buildBlocked(ThemeData theme, AppLocalizations t) {
     return SafeArea(
       child: Center(
         child: Padding(
@@ -486,7 +489,7 @@ class _CallerDetailScreenState extends ConsumerState<CallerDetailScreen>
     );
   }
 
-  Widget _buildError(CallerProviderState state, ThemeData theme) {
+  Widget _buildError(CallerProviderState state, ThemeData theme, AppLocalizations t) {
     return SafeArea(
       child: Center(
         child: Padding(
@@ -528,12 +531,12 @@ class _CallerDetailScreenState extends ConsumerState<CallerDetailScreen>
     );
   }
 
-  void _blockNumber(BuildContext context, String phoneNumber) async {
+  void _blockNumber(BuildContext context, String phoneNumber, AppLocalizations t) async {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(t.caller_block_number),
-        content: Text('${t.caller_block_number}: $phoneNumber؟'),
+        content: Text('${t.caller_block_number}: $phoneNumberØŸ'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),

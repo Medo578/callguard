@@ -860,23 +860,59 @@ abstract class AppLocalizations {
   /// **'Category'**
   String get report_category;
 
-  /// No description provided for @report_description.
-  ///
-  /// In en, this message translates to:
-  /// **'Description'**
-  String get report_description;
-
   /// No description provided for @report_submit.
   ///
   /// In en, this message translates to:
   /// **'Submit Report'**
   String get report_submit;
 
+  /// No description provided for @report_submitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Report Submitted'**
+  String get report_submitted;
+
+  /// No description provided for @report_community_help.
+  ///
+  /// In en, this message translates to:
+  /// **'Help the community by reporting unwanted calls.'**
+  String get report_community_help;
+
+  /// No description provided for @report_category_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a category'**
+  String get report_category_hint;
+
+  /// No description provided for @report_description_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (optional)'**
+  String get report_description_label;
+
+  /// No description provided for @report_description_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Provide additional details...'**
+  String get report_description_hint;
+
+  /// No description provided for @report_daily_limit.
+  ///
+  /// In en, this message translates to:
+  /// **'You can submit up to 50 reports per day. Each number can only be reported once by you.'**
+  String get report_daily_limit;
+
   /// No description provided for @report_enter_number.
   ///
   /// In en, this message translates to:
   /// **'Please enter a phone number'**
   String get report_enter_number;
+
+  /// No description provided for @report_valid_number.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid phone number'**
+  String get report_valid_number;
 
   /// No description provided for @report_success.
   ///
@@ -889,6 +925,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Failed to submit report'**
   String get report_error;
+
+  /// No description provided for @report_category_spam.
+  ///
+  /// In en, this message translates to:
+  /// **'Spam'**
+  String get report_category_spam;
+
+  /// No description provided for @report_category_scam.
+  ///
+  /// In en, this message translates to:
+  /// **'Scam'**
+  String get report_category_scam;
+
+  /// No description provided for @report_category_telemarketing.
+  ///
+  /// In en, this message translates to:
+  /// **'Telemarketing'**
+  String get report_category_telemarketing;
+
+  /// No description provided for @report_category_fraud.
+  ///
+  /// In en, this message translates to:
+  /// **'Fraud'**
+  String get report_category_fraud;
+
+  /// No description provided for @report_category_business.
+  ///
+  /// In en, this message translates to:
+  /// **'Business'**
+  String get report_category_business;
+
+  /// No description provided for @report_category_personal.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal'**
+  String get report_category_personal;
 
   /// No description provided for @spam_list_title.
   ///
@@ -956,6 +1028,12 @@ abstract class AppLocalizations {
   /// **'Blocked Numbers'**
   String get admin_blocked_numbers;
 
+  /// No description provided for @admin_active_today.
+  ///
+  /// In en, this message translates to:
+  /// **'Active Today'**
+  String get admin_active_today;
+
   /// No description provided for @admin_manage_users.
   ///
   /// In en, this message translates to:
@@ -998,11 +1076,41 @@ abstract class AppLocalizations {
   /// **'Verified'**
   String get admin_verified;
 
+  /// No description provided for @admin_not_verified.
+  ///
+  /// In en, this message translates to:
+  /// **'Not Verified'**
+  String get admin_not_verified;
+
   /// No description provided for @admin_reports.
   ///
   /// In en, this message translates to:
   /// **'Reports'**
   String get admin_reports;
+
+  /// No description provided for @admin_searches.
+  ///
+  /// In en, this message translates to:
+  /// **'Searches'**
+  String get admin_searches;
+
+  /// No description provided for @admin_member_since.
+  ///
+  /// In en, this message translates to:
+  /// **'Member Since'**
+  String get admin_member_since;
+
+  /// No description provided for @admin_ban_confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to ban {user}?'**
+  String admin_ban_confirm(Object user);
+
+  /// No description provided for @admin_ban_success.
+  ///
+  /// In en, this message translates to:
+  /// **'User banned successfully'**
+  String get admin_ban_success;
 
   /// No description provided for @admin_status.
   ///
@@ -1070,11 +1178,113 @@ abstract class AppLocalizations {
   /// **'Dashboard'**
   String get admin_dashboard;
 
+  /// No description provided for @admin_users.
+  ///
+  /// In en, this message translates to:
+  /// **'Users'**
+  String get admin_users;
+
+  /// No description provided for @admin_numbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Numbers'**
+  String get admin_numbers;
+
+  /// No description provided for @admin_back_to_app.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to App'**
+  String get admin_back_to_app;
+
   /// No description provided for @admin_logs.
   ///
   /// In en, this message translates to:
   /// **'Activity Logs'**
   String get admin_logs;
+
+  /// No description provided for @admin_number_verified.
+  ///
+  /// In en, this message translates to:
+  /// **'Number verified'**
+  String get admin_number_verified;
+
+  /// No description provided for @admin_number_blocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Number blocked'**
+  String get admin_number_blocked;
+
+  /// No description provided for @admin_number_unblocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Number unblocked'**
+  String get admin_number_unblocked;
+
+  /// No description provided for @admin_report_deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Report deleted'**
+  String get admin_report_deleted;
+
+  /// No description provided for @admin_filter_all.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get admin_filter_all;
+
+  /// No description provided for @admin_filter_spam.
+  ///
+  /// In en, this message translates to:
+  /// **'Spam'**
+  String get admin_filter_spam;
+
+  /// No description provided for @admin_filter_scam.
+  ///
+  /// In en, this message translates to:
+  /// **'Scam'**
+  String get admin_filter_scam;
+
+  /// No description provided for @admin_filter_telemarketer.
+  ///
+  /// In en, this message translates to:
+  /// **'Telemarketer'**
+  String get admin_filter_telemarketer;
+
+  /// No description provided for @admin_filter_harassment.
+  ///
+  /// In en, this message translates to:
+  /// **'Harassment'**
+  String get admin_filter_harassment;
+
+  /// No description provided for @admin_filter_robocall.
+  ///
+  /// In en, this message translates to:
+  /// **'Robocall'**
+  String get admin_filter_robocall;
+
+  /// No description provided for @admin_filter_other.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get admin_filter_other;
+
+  /// No description provided for @admin_filter_pending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get admin_filter_pending;
+
+  /// No description provided for @admin_filter_reviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewed'**
+  String get admin_filter_reviewed;
+
+  /// No description provided for @admin_filter_resolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolved'**
+  String get admin_filter_resolved;
 
   /// No description provided for @error_try_again.
   ///
@@ -1135,6 +1345,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save'**
   String get general_save;
+
+  /// No description provided for @reputation_spam_score.
+  ///
+  /// In en, this message translates to:
+  /// **'Spam Score'**
+  String get reputation_spam_score;
+
+  /// No description provided for @reputation_confidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Confidence'**
+  String get reputation_confidence;
+
+  /// No description provided for @reputation_trusted.
+  ///
+  /// In en, this message translates to:
+  /// **'Trusted'**
+  String get reputation_trusted;
+
+  /// No description provided for @reputation_basic.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic'**
+  String get reputation_basic;
+
+  /// No description provided for @reputation_unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get reputation_unknown;
+
+  /// No description provided for @incoming_call_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Incoming Call...'**
+  String get incoming_call_title;
+
+  /// No description provided for @incoming_call_warning.
+  ///
+  /// In en, this message translates to:
+  /// **'Fraud Warning!'**
+  String get incoming_call_warning;
+
+  /// No description provided for @incoming_call_reported.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported by {count} users'**
+  String incoming_call_reported(Object count);
+
+  /// No description provided for @permission_contacts_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Access Your Contacts'**
+  String get permission_contacts_title;
+
+  /// No description provided for @permission_contacts_encrypted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your contacts are encrypted and never shared with third parties'**
+  String get permission_contacts_encrypted;
+
+  /// No description provided for @permission_contacts_sync.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync contacts to identify unknown callers from your network'**
+  String get permission_contacts_sync;
+
+  /// No description provided for @permission_contacts_privacy.
+  ///
+  /// In en, this message translates to:
+  /// **'We only read names and phone numbers, never other data'**
+  String get permission_contacts_privacy;
+
+  /// No description provided for @permission_contacts_disable.
+  ///
+  /// In en, this message translates to:
+  /// **'You can disable sync anytime in Settings'**
+  String get permission_contacts_disable;
+
+  /// No description provided for @permission_learn_more.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn More'**
+  String get permission_learn_more;
+
+  /// No description provided for @permission_grant.
+  ///
+  /// In en, this message translates to:
+  /// **'Grant Permission'**
+  String get permission_grant;
+
+  /// No description provided for @time_just_now.
+  ///
+  /// In en, this message translates to:
+  /// **'just now'**
+  String get time_just_now;
+
+  /// No description provided for @time_minutes_ago.
+  ///
+  /// In en, this message translates to:
+  /// **'m ago'**
+  String get time_minutes_ago;
+
+  /// No description provided for @time_hours_ago.
+  ///
+  /// In en, this message translates to:
+  /// **'h ago'**
+  String get time_hours_ago;
+
+  /// No description provided for @time_days_ago.
+  ///
+  /// In en, this message translates to:
+  /// **'d ago'**
+  String get time_days_ago;
+
+  /// No description provided for @time_months_ago.
+  ///
+  /// In en, this message translates to:
+  /// **'mo ago'**
+  String get time_months_ago;
+
+  /// No description provided for @time_years_ago.
+  ///
+  /// In en, this message translates to:
+  /// **'y ago'**
+  String get time_years_ago;
 }
 
 class _AppLocalizationsDelegate
